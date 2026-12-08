@@ -137,8 +137,13 @@ df_titanic %>% summarize(total = sum(n))
 
 **Observations**: The information of Wikipedia show that the total
 number of passengers and crews aboard was 2208. However, the database
-records only 2201 people, which mean 7 are missing. The reason for it
-would be the error during the data collection or copying process.
+records only 2201 people, which mean 7 are missing. A possible
+explanation is that some passenger or crew records lost or get mistake
+during the data collection or copying process. For example, these
+records may have been overlooked during the coping process or original
+file damaged. It’s also possible that the records for these seven
+individuals were excluded from the data set because the information was
+incomplete or for other reasons.
 
 ### **q3** Create a plot showing the count of persons who *did* survive, along with aesthetics for `Class` and `Sex`. Document your observations below.
 
@@ -239,9 +244,12 @@ df_prop %>%
   of 3rd and crew seem better.
 - There is anything *fishy* going on in the plot the Prop of the bar
   represent the sum of proportion in all age of the class, rather than
-  the individual proportion in the data set. Without the “position =
-  dodge”, The bar show that the proportion number is over 3 for the 1st
-  class.
+  the individual proportion in the data set. The survival rate for
+  children in 1st and 2nd class is 100 percent, so that the combined
+  proportion of all age group in 1st and 2nd class exceeds 1. In the
+  second chart, the bar chart shows that the combined proportion of all
+  age group and gender group for 1st class exceeds 3 without the
+  position = “dodge”.
 
 ### **q5** Create a plot showing the group-proportion of occupants who *did* survive, along with aesthetics for `Class`, `Sex`, *and* `Age`. Document your observations below.
 
