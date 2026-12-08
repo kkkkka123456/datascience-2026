@@ -54,7 +54,8 @@ In this first stage, you will explore the `diamonds` dataset and document your o
 
 ```{r q1-task}
 ## TASK: Plot `price` vs `carat` below
-ggplot(diamonds)+ 
+diamonds %>%
+  ggplot() + 
   geom_point(aes(x = carat, y = price))
 ```
 ```
@@ -64,13 +65,15 @@ ggplot(diamonds)+
 -Most of the data points are concentrated between about 0.4 and 2.5 carats. As carat increase, the data point reduced and dispersed.
 -After 1 carat, diamonds appear a large range of prices.
 -Between 1 and 3 carats, most diamonds tend to be closer to the lower end of the carat range, like 1.0, 1.5 and others.
--More data would help explain the reasons diamond of same carats weight vary on price.
+-More data would help explain the reasons diamond of same carats weight vary on price. For example, the color, clarity, cut and other information of the diamond. The diamond characteristics would influence the selling price of diamonds and information of it can help us idenity the reason of price change. Some market and vendor information also helps in understanding changes in diamond selling prices, as these factors can influence diamond prices as well.
+
 
 ### __q2__ Create a visualization showing variables `carat`, `price`, and `cut` simultaneously. Experiment with which variable you assign to which aesthetic (`x`, `y`, etc.) to find an effective visual.
 
 ```
 ```{r}
-ggplot(diamonds)+ 
+diamonds %>%
+  ggplot() + 
   geom_point(aes(x = carat, y = price, color = cut))
 ```
 
