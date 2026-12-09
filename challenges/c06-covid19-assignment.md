@@ -1,7 +1,7 @@
 COVID-19
 ================
-(Your name here)
-2020-
+Kaman Chen
+2026-12-9
 
 - [Grading Rubric](#grading-rubric)
   - [Individual](#individual)
@@ -38,7 +38,6 @@ COVID-19
       generate at least one punchline figure to document an interesting
       finding. I give a couple tips & ideas
       below:](#q8-drive-your-own-ship-youve-just-put-together-a-very-rich-dataset-you-now-get-to-explore-pick-your-own-direction-and-generate-at-least-one-punchline-figure-to-document-an-interesting-finding-i-give-a-couple-tips--ideas-below)
-    - [Ideas](#ideas)
     - [Aside: Some visualization
       tricks](#aside-some-visualization-tricks)
     - [Geographic exceptions](#geographic-exceptions)
@@ -277,7 +276,8 @@ sources.
 
 ``` r
 ## NOTE: No need to change this; just execute
-df_pop %>% glimpse
+df_pop %>% 
+  glimpse()
 ```
 
     ## Rows: 3,220
@@ -288,7 +288,8 @@ df_pop %>% glimpse
     ## $ `Margin of Error!!Total` <chr> "*****", "*****", "*****", "*****", "*****", …
 
 ``` r
-df_covid %>% glimpse
+df_covid %>%
+  glimpse()
 ```
 
     ## Rows: 2,502,832
@@ -300,6 +301,26 @@ df_covid %>% glimpse
     ## $ cases  <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
     ## $ deaths <dbl> 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, …
 
+``` r
+df_pop %>% 
+  summary()
+```
+
+    ##          id       Geographic Area Name Estimate!!Total   
+    ##  Length   :3220   Length   :3220       Min.   :      75  
+    ##  N.unique :3220   N.unique :3220       1st Qu.:   11214  
+    ##  N.blank  :   0   N.blank  :   0       Median :   25951  
+    ##  Min.nchar:  14   Min.nchar:  16       Mean   :  101332  
+    ##  Max.nchar:  14   Max.nchar:  42       3rd Qu.:   66552  
+    ##                                        Max.   :10098052  
+    ##  Margin of Error!!Total
+    ##  Length   :3220        
+    ##  N.unique :  64        
+    ##  N.blank  :   0        
+    ##  Min.nchar:   2        
+    ##  Max.nchar:   5        
+    ## 
+
 To join these datasets, we’ll need to use [FIPS county
 codes](https://en.wikipedia.org/wiki/FIPS_county_code).\[2\] The last
 `5` digits of the `id` column in `df_pop` is the FIPS county code, while
@@ -309,8 +330,11 @@ the NYT data `df_covid` already contains the `fips`.
 
 ``` r
 ## TASK: Create a `fips` column by extracting the county code
-df_q3 <- df_pop %>%
-  mutate(fips = str_extract(id, "\\d{5}$"))
+df_q3 <- 
+  df_pop %>%
+  mutate(
+    fips = str_extract(id, "\\d{5}$")
+    )
 df_q3
 ```
 
@@ -354,23 +378,60 @@ print("Very good!")
 
 ``` r
 ## TASK: Join df_covid and df_q3 by fips.
-df_q4 <- df_covid %>%
-  left_join(df_q3, by = "fips")
-glimpse(df_q4)
+df_q4 <- 
+  df_covid %>%
+  left_join(
+    df_q3, by = "fips"
+    )
+
+df_q4 %>% arrange()
 ```
 
-    ## Rows: 2,502,832
-    ## Columns: 10
-    ## $ date                     <date> 2020-01-21, 2020-01-22, 2020-01-23, 2020-01-…
-    ## $ county                   <chr> "Snohomish", "Snohomish", "Snohomish", "Cook"…
-    ## $ state                    <chr> "Washington", "Washington", "Washington", "Il…
-    ## $ fips                     <chr> "53061", "53061", "53061", "17031", "53061", …
-    ## $ cases                    <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
-    ## $ deaths                   <dbl> 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, …
-    ## $ id                       <chr> "0500000US53061", "0500000US53061", "0500000U…
-    ## $ `Geographic Area Name`   <chr> "Snohomish County, Washington", "Snohomish Co…
-    ## $ `Estimate!!Total`        <dbl> 786620, 786620, 786620, 5223719, 786620, 3164…
-    ## $ `Margin of Error!!Total` <chr> "*****", "*****", "*****", "*****", "*****", …
+    ## # A tibble: 2,502,832 × 10
+    ##    date       county      state  fips  cases deaths id    `Geographic Area Name`
+    ##    <date>     <chr>       <chr>  <chr> <dbl>  <dbl> <chr> <chr>                 
+    ##  1 2020-01-21 Snohomish   Washi… 53061     1      0 0500… Snohomish County, Was…
+    ##  2 2020-01-22 Snohomish   Washi… 53061     1      0 0500… Snohomish County, Was…
+    ##  3 2020-01-23 Snohomish   Washi… 53061     1      0 0500… Snohomish County, Was…
+    ##  4 2020-01-24 Cook        Illin… 17031     1      0 0500… Cook County, Illinois 
+    ##  5 2020-01-24 Snohomish   Washi… 53061     1      0 0500… Snohomish County, Was…
+    ##  6 2020-01-25 Orange      Calif… 06059     1      0 0500… Orange County, Califo…
+    ##  7 2020-01-25 Cook        Illin… 17031     1      0 0500… Cook County, Illinois 
+    ##  8 2020-01-25 Snohomish   Washi… 53061     1      0 0500… Snohomish County, Was…
+    ##  9 2020-01-26 Maricopa    Arizo… 04013     1      0 0500… Maricopa County, Ariz…
+    ## 10 2020-01-26 Los Angeles Calif… 06037     1      0 0500… Los Angeles County, C…
+    ## # ℹ 2,502,822 more rows
+    ## # ℹ 2 more variables: `Estimate!!Total` <dbl>, `Margin of Error!!Total` <chr>
+
+``` r
+df_q4 %>%
+  summary()
+```
+
+    ##       date                  county              state        
+    ##  Min.   :2020-01-21   Length   :2502832   Length   :2502832  
+    ##  1st Qu.:2020-10-13   N.unique :   1932   N.unique :     56  
+    ##  Median :2021-04-23   N.blank  :      0   N.blank  :      0  
+    ##  Mean   :2021-04-22   Min.nchar:      3   Min.nchar:      4  
+    ##  3rd Qu.:2021-11-02   Max.nchar:     35   Max.nchar:     24  
+    ##  Max.   :2022-05-13                                          
+    ##                                                              
+    ##         fips             cases             deaths                id         
+    ##  Length   :2502832   Min.   :      0   Min.   :    0.0   Length   :2502832  
+    ##  N.unique :   3220   1st Qu.:    382   1st Qu.:    6.0   N.unique :   3211  
+    ##  N.blank  :      0   Median :   1773   Median :   33.0   N.blank  :      0  
+    ##  Min.nchar:      5   Mean   :  10034   Mean   :  161.6   Min.nchar:     14  
+    ##  Max.nchar:      5   3rd Qu.:   5884   3rd Qu.:  101.0   Max.nchar:     14  
+    ##  NAs      :  23678   Max.   :2908425   Max.   :40267.0   NAs      :  28822  
+    ##                                        NAs    :57605                        
+    ##  Geographic Area Name Estimate!!Total    Margin of Error!!Total
+    ##  Length   :2502832    Min.   :      75   Length   :2502832     
+    ##  N.unique :   3211    1st Qu.:   11620   N.unique :     63     
+    ##  N.blank  :      0    Median :   26719   N.blank  :      0     
+    ##  Min.nchar:     16    Mean   :  101992   Min.nchar:      2     
+    ##  Max.nchar:     42    3rd Qu.:   68460   Max.nchar:      5     
+    ##  NAs      :  28822    Max.   :10098052   NAs      :  28822     
+    ##                       NAs    :28822
 
 Use the following test to check your answer.
 
@@ -566,27 +627,33 @@ include in your summaries,* and justify why!
 ``` r
 ## TASK: Compute mean and sd for cases_per100k and deaths_per100k
 
-dfs <- df_normalized %>%
+dfs <- 
+  df_normalized %>%
+  filter(date == "2022-05-13") %>%
   summarize(
     casemean = mean(cases_per100k, na.rm = TRUE),
     casesd = sd(cases_per100k, na.rm = TRUE),
     deathmean = mean(deaths_per100k, na.rm = TRUE),
     deathsd = sd(deaths_per100k, na.rm = TRUE)
   )
+  
 dfs
 ```
 
     ## # A tibble: 1 × 4
     ##   casemean casesd deathmean deathsd
     ##      <dbl>  <dbl>     <dbl>   <dbl>
-    ## 1    9975.  8449.      174.    159.
+    ## 1   24774.  6233.      375.    160.
 
 - Which rows did you pick?
-  - I keep rows with vaild value for cases and deaths.
+  - I pick the lastest date with no NAs number record for cases and
+    deaths.
 - Why?
-  - I chose these row because we could only calculate the mean and
-    standard deviation with vailds data. The NA value can’t contribute
-    to the calculation because it can’t be recognized.
+  - I chose the row because I want all the data come from the same date
+    and all valid for a consistent comparison of the distribution of
+    cases and deaths. The most recent date recorded have highest number
+    of cases, which help analyze the impact of the COVID-19 with the
+    number of cases and deaths during the data collection period.
 
 ### **q7** Find and compare the top 10
 
@@ -597,117 +664,144 @@ you found in q6. Note any observations.
 
 ``` r
 ## TASK: Find the top 10 max cases_per100k counties; report populations as well
-top10case <- df_normalized %>%
-  arrange(desc(cases_per100k)) %>%
-  head(10)
-top10case
+df_normalized %>%
+  filter(date == "2022-5-13") %>%
+  slice_max(cases_per100k, n = 10) %>%
+  select(c(date, county, state, population, cases_per100k))
 ```
 
-    ## # A tibble: 10 × 9
-    ##    date       county state fips  cases deaths population cases_per100k
-    ##    <date>     <chr>  <chr> <chr> <dbl>  <dbl>      <dbl>         <dbl>
-    ##  1 2022-05-12 Loving Texas 48301   196      1        102       192157.
-    ##  2 2022-05-13 Loving Texas 48301   196      1        102       192157.
-    ##  3 2022-05-09 Loving Texas 48301   195      1        102       191176.
-    ##  4 2022-05-10 Loving Texas 48301   195      1        102       191176.
-    ##  5 2022-05-11 Loving Texas 48301   195      1        102       191176.
-    ##  6 2022-05-08 Loving Texas 48301   194      1        102       190196.
-    ##  7 2022-05-07 Loving Texas 48301   192      1        102       188235.
-    ##  8 2022-05-05 Loving Texas 48301   191      1        102       187255.
-    ##  9 2022-05-06 Loving Texas 48301   191      1        102       187255.
-    ## 10 2022-05-04 Loving Texas 48301   190      1        102       186275.
-    ## # ℹ 1 more variable: deaths_per100k <dbl>
+    ## # A tibble: 10 × 5
+    ##    date       county                   state        population cases_per100k
+    ##    <date>     <chr>                    <chr>             <dbl>         <dbl>
+    ##  1 2022-05-13 Loving                   Texas               102       192157.
+    ##  2 2022-05-13 Chattahoochee            Georgia           10767        69527.
+    ##  3 2022-05-13 Nome Census Area         Alaska             9925        62922.
+    ##  4 2022-05-13 Northwest Arctic Borough Alaska             7734        62542.
+    ##  5 2022-05-13 Crowley                  Colorado           5630        59449.
+    ##  6 2022-05-13 Bethel Census Area       Alaska            18040        57439.
+    ##  7 2022-05-13 Dewey                    South Dakota       5779        54317.
+    ##  8 2022-05-13 Dimmit                   Texas             10663        54019.
+    ##  9 2022-05-13 Jim Hogg                 Texas              5282        50133.
+    ## 10 2022-05-13 Kusilvak Census Area     Alaska             8198        49817.
 
 ``` r
-top10case1 <- df_normalized %>%
-  filter(date == max(date, na.rm = TRUE)) %>%
-  arrange(desc(cases_per100k)) %>%
-  head(10)
-top10case1
+Maxcase <- df_normalized %>%
+  group_by(county) %>%
+  summarise(
+    max= max(cases_per100k, na.rm = TRUE),
+    population = max(population, na.rm = TRUE),
+  ) %>%
+  arrange(desc(max))%>%
+  slice_head(n = 10)
 ```
 
-    ## # A tibble: 10 × 9
-    ##    date       county           state fips  cases deaths population cases_per100k
-    ##    <date>     <chr>            <chr> <chr> <dbl>  <dbl>      <dbl>         <dbl>
-    ##  1 2022-05-13 Loving           Texas 48301   196      1        102       192157.
-    ##  2 2022-05-13 Chattahoochee    Geor… 13053  7486     22      10767        69527.
-    ##  3 2022-05-13 Nome Census Area Alas… 02180  6245      5       9925        62922.
-    ##  4 2022-05-13 Northwest Arcti… Alas… 02188  4837     13       7734        62542.
-    ##  5 2022-05-13 Crowley          Colo… 08025  3347     30       5630        59449.
-    ##  6 2022-05-13 Bethel Census A… Alas… 02050 10362     41      18040        57439.
-    ##  7 2022-05-13 Dewey            Sout… 46041  3139     44       5779        54317.
-    ##  8 2022-05-13 Dimmit           Texas 48127  5760     51      10663        54019.
-    ##  9 2022-05-13 Jim Hogg         Texas 48247  2648     22       5282        50133.
-    ## 10 2022-05-13 Kusilvak Census… Alas… 02158  4084     14       8198        49817.
-    ## # ℹ 1 more variable: deaths_per100k <dbl>
+    ## Warning: There were 24 warnings in `summarise()`.
+    ## The first warning was:
+    ## ℹ In argument: `max = max(cases_per100k, na.rm = TRUE)`.
+    ## ℹ In group 214: `county = "Bristol Bay plus Lake and Peninsula"`.
+    ## Caused by warning in `max()`:
+    ## ! no non-missing arguments to max; returning -Inf
+    ## ℹ Run `dplyr::last_dplyr_warnings()` to see the 23 remaining warnings.
+
+``` r
+ Maxcase 
+```
+
+    ## # A tibble: 10 × 3
+    ##    county                       max population
+    ##    <chr>                      <dbl>      <dbl>
+    ##  1 Loving                   192157.        102
+    ##  2 Chattahoochee             69527.      10767
+    ##  3 Nome Census Area          62922.       9925
+    ##  4 Northwest Arctic Borough  62542.       7734
+    ##  5 Crowley                   59449.       5630
+    ##  6 Bethel Census Area        57439.      18040
+    ##  7 Dewey                     54317.       5779
+    ##  8 Dimmit                    54019.      10663
+    ##  9 Jim Hogg                  50133.       5282
+    ## 10 Kusilvak Census Area      49817.       8198
 
 ``` r
 ## TASK: Find the top 10 deaths_per100k counties; report populations as well
-top10death <- df_normalized %>%
-  arrange(desc(deaths_per100k)) %>%
-  head(10)
-top10death
+df_normalized %>%
+  filter(date == "2022-5-13") %>%
+  slice_max(deaths_per100k, n = 10) %>%
+  select(c(date, county, state, population, deaths_per100k))
 ```
 
-    ## # A tibble: 10 × 9
-    ##    date       county   state fips  cases deaths population cases_per100k
-    ##    <date>     <chr>    <chr> <chr> <dbl>  <dbl>      <dbl>         <dbl>
-    ##  1 2022-02-19 McMullen Texas 48311   166      9        662        25076.
-    ##  2 2022-02-20 McMullen Texas 48311   166      9        662        25076.
-    ##  3 2022-02-21 McMullen Texas 48311   166      9        662        25076.
-    ##  4 2022-02-22 McMullen Texas 48311   166      9        662        25076.
-    ##  5 2022-02-23 McMullen Texas 48311   166      9        662        25076.
-    ##  6 2022-02-24 McMullen Texas 48311   167      9        662        25227.
-    ##  7 2022-02-25 McMullen Texas 48311   167      9        662        25227.
-    ##  8 2022-02-26 McMullen Texas 48311   167      9        662        25227.
-    ##  9 2022-02-27 McMullen Texas 48311   167      9        662        25227.
-    ## 10 2022-02-28 McMullen Texas 48311   167      9        662        25227.
-    ## # ℹ 1 more variable: deaths_per100k <dbl>
+    ## # A tibble: 10 × 5
+    ##    date       county            state        population deaths_per100k
+    ##    <date>     <chr>             <chr>             <dbl>          <dbl>
+    ##  1 2022-05-13 McMullen          Texas               662          1360.
+    ##  2 2022-05-13 Galax city        Virginia           6638          1175.
+    ##  3 2022-05-13 Motley            Texas              1156          1125.
+    ##  4 2022-05-13 Hancock           Georgia            8535          1054.
+    ##  5 2022-05-13 Emporia city      Virginia           5381          1022.
+    ##  6 2022-05-13 Towns             Georgia           11417          1016.
+    ##  7 2022-05-13 Jerauld           South Dakota       2029           986.
+    ##  8 2022-05-13 Loving            Texas               102           980.
+    ##  9 2022-05-13 Robertson         Kentucky           2143           980.
+    ## 10 2022-05-13 Martinsville city Virginia          13101           946.
 
 ``` r
-top10death1 <- df_normalized %>%
-  filter(date == max(date, na.rm = TRUE)) %>%
-  arrange(desc(deaths_per100k)) %>%
-  head(10)
-top10death1
+Maxdeath <- df_normalized %>%
+  group_by(county) %>%
+  summarise(
+    max= max(deaths_per100k, na.rm = TRUE),
+    population = max(population, na.rm = TRUE),
+  ) %>%
+  arrange(desc(max))%>%
+  slice_head(n = 10)
 ```
 
-    ## # A tibble: 10 × 9
-    ##    date       county           state fips  cases deaths population cases_per100k
-    ##    <date>     <chr>            <chr> <chr> <dbl>  <dbl>      <dbl>         <dbl>
-    ##  1 2022-05-13 McMullen         Texas 48311   169      9        662        25529.
-    ##  2 2022-05-13 Galax city       Virg… 51640  2561     78       6638        38581.
-    ##  3 2022-05-13 Motley           Texas 48345   286     13       1156        24740.
-    ##  4 2022-05-13 Hancock          Geor… 13141  1587     90       8535        18594.
-    ##  5 2022-05-13 Emporia city     Virg… 51595  1187     55       5381        22059.
-    ##  6 2022-05-13 Towns            Geor… 13281  2400    116      11417        21021.
-    ##  7 2022-05-13 Jerauld          Sout… 46073   415     20       2029        20453.
-    ##  8 2022-05-13 Loving           Texas 48301   196      1        102       192157.
-    ##  9 2022-05-13 Robertson        Kent… 21201   672     21       2143        31358.
-    ## 10 2022-05-13 Martinsville ci… Virg… 51690  3478    124      13101        26548.
-    ## # ℹ 1 more variable: deaths_per100k <dbl>
+    ## Warning: There were 100 warnings in `summarise()`.
+    ## The first warning was:
+    ## ℹ In argument: `max = max(deaths_per100k, na.rm = TRUE)`.
+    ## ℹ In group 8: `county = "Adjuntas"`.
+    ## Caused by warning in `max()`:
+    ## ! no non-missing arguments to max; returning -Inf
+    ## ℹ Run `dplyr::last_dplyr_warnings()` to see the 99 remaining warnings.
 
-casemean casesd deathmean deathsd 9974.675 8448.659 174.3095 158.9641
+``` r
+ Maxdeath 
+```
+
+    ## # A tibble: 10 × 3
+    ##    county              max population
+    ##    <chr>             <dbl>      <dbl>
+    ##  1 McMullen          1360.        662
+    ##  2 Galax city        1175.       6638
+    ##  3 Motley            1125.       1156
+    ##  4 Hancock           1054.      75690
+    ##  5 Emporia city      1022.       5381
+    ##  6 Towns             1016.      11417
+    ##  7 Jerauld            986.       2029
+    ##  8 Loving             980.        102
+    ##  9 Robertson          980.      69344
+    ## 10 Martinsville city  946.      13101
+
+casemean casesd deathmean deathsd 24773.98 6232.789 375.1242 159.7369
 
 **Observations**:
 
-- The value of Top 10 cases_per100k and deaths_per100k are come from the
-  same location but different dates. The value of deaths_per100k is same
-  for top10 but the cases_per100k is change slightly as the date change.
-  The values for both “cases_per100k” and “deaths_per100k” are well
-  above the mean. This suggests that this is unusually high compared
-  with the overall data. It might impact by small population or other
-  factors.
+- Most of the Top 10 cases_per100k and deaths_per100k counties have
+  relatively small populations. Most of the counties in both rank have
+  the population under 10k. Hancock County has a population of 75,690,
+  which is the county have largest population in the ranking. However,
+  it is still below the median population (101,332) for the counties in
+  the dataset.
 
 - The values of Top 10 cases_per100k measure on the same date, which is
   the last date of the dataset show the rate drop significantly from
   192156.86 of Loving county, Texas to 69527.26 of Chattahoochee county,
-  Georgia. The rates then decrease by several thousand across the
-  remaining counties in the top 10.This suggests that Loving county,
-  Texas’s case value are unusually high compared with the overall data
-  again. Similarly, the values of Top 10 deaths_per100k show a
-  noticeable drop from 1359 to 1175 compare with the following counties’
-  value.
+  Georgia. The population also change significantly, it increase from
+  102 of loving county, Texas to 10767 of Chattahoochee county, Georgia.
+  The rates then decrease by several thousand across the remaining
+  counties in the top 10. This suggests that Loving county, Texas’s case
+  value are unusually high compared with the overall data again.
+  Similarly, the Top 2 of deaths_per100k ranking show a noticeable drop
+  from 1359 to 1175 compare with the following counties’ value and
+  population increase from 662 to 6638.
 
 - When did these “largest values” occur?
 
@@ -721,27 +815,32 @@ casemean casesd deathmean deathsd 9974.675 8448.659 174.3095 158.9641
 
 ### **q8** Drive your own ship: You’ve just put together a very rich dataset; you now get to explore! Pick your own direction and generate at least one punchline figure to document an interesting finding. I give a couple tips & ideas below:
 
-Is the largest population states have similar trend with the states have
-smallest population?
+Question : - Between 2020 and 2022, how did COVID-19 case trends vary
+across U.S. states with with the largest and smallest populations?
 
 ``` r
-toppop <- df_normalized %>%
+toppop <- 
+  df_normalized %>%
   group_by(state) %>%
-  summarise(population = mean(population, na.rm = TRUE)) %>%
+  summarise(
+    population = mean(population, na.rm = TRUE)
+    ) %>%
   arrange(desc(population)) %>%
   head(3) %>%
   pull(state)
-
 toppop
 ```
 
     ## [1] "California"           "District of Columbia" "Massachusetts"
 
 ``` r
-lowpop <- df_normalized %>%
+lowpop <- 
+  df_normalized %>%
   group_by(state) %>%
-  summarise(population = mean(population, na.rm = TRUE)) %>%
-  arrange((population)) %>%
+  summarise(
+    population = mean(population, na.rm = TRUE)
+    ) %>%
+  arrange(population) %>%
   head(3) %>%
   pull(state)
 lowpop
@@ -769,6 +868,21 @@ df_normalized %>%
 
 ![](c06-covid19-assignment_files/figure-gfm/unnamed-chunk-1-1.png)<!-- -->
 
+``` r
+df_normalized %>%
+  filter(state %in% c(toppop, lowpop)) %>%
+  group_by(state) %>%
+  summarise(
+    avg_cases = mean(cases_per100k, na.rm = TRUE)
+  ) %>%
+  ggplot(aes(x = reorder(state, avg_cases),
+             y = avg_cases)) +
+  geom_col() +
+  coord_flip()
+```
+
+![](c06-covid19-assignment_files/figure-gfm/unnamed-chunk-2-1.png)<!-- -->
+
 The chart shows that the states with the highest peaks in the pandemic
 were North Dakota and South Dakota, followed by Montana. All three of
 the states have relatively small populations. The outbreaks in these
@@ -777,11 +891,11 @@ populations, such as the District of Columbia and Massachusetts, saw
 outbreaks begin earlier but grow more slowly. However, the number of
 confirmed cases in each state began to rise sharply in November 2020 ,
 the rate of increase slowed after January 2021. The next sharp increase
-occurred after January 2022, but stabilized very soon again.
-
-### Ideas
-
-<!-- ------------------------- -->
+occurred after January 2022, but stabilized very soon again. The second
+chart show there are more avg_cases for low population states. All 3
+states are over 10k and north and south dakota is over 12k. For the
+states who have larger population, the ave case stay around 8000. \###
+Ideas <!-- ------------------------- -->
 
 - Look for outliers.
 - Try web searching for news stories in some of the outlier counties.

@@ -1,7 +1,7 @@
 ---
 title: "COVID-19"
-author: "(Your name here)"
-date: 2020-
+author: "Kaman Chen"
+date: 2026-12-9
 output:
   github_document:
     toc: true
@@ -92,6 +92,7 @@ df_pop <- read_csv(
     "Margin of Error!!Total"
   )
 )
+
 df_pop <- df_pop %>%
   select(-X5)
 
@@ -143,8 +144,14 @@ To get a sense of our task, let's take a glimpse at our two data sources.
 
 ```{r glimpse}
 ## NOTE: No need to change this; just execute
-df_pop %>% glimpse
-df_covid %>% glimpse
+df_pop %>% 
+  glimpse()
+
+df_covid %>%
+  glimpse()
+
+df_pop %>% 
+  summary()
 ```
 
 To join these datasets, we'll need to use [FIPS county codes](https://en.wikipedia.org/wiki/FIPS_county_code).[2] The last `5` digits of the `id` column in `df_pop` is the FIPS county code, while the NYT data `df_covid` already contains the `fips`.
@@ -153,8 +160,11 @@ To join these datasets, we'll need to use [FIPS county codes](https://en.wikiped
 
 ```{r q3-task}
 ## TASK: Create a `fips` column by extracting the county code
-df_q3 <- df_pop %>%
-  mutate(fips = str_extract(id, "\\d{5}$"))
+df_q3 <- 
+  df_pop %>%
+  mutate(
+    fips = str_extract(id, "\\d{5}$")
+    )
 df_q3
 ```
 
@@ -175,9 +185,16 @@ print("Very good!")
 
 ```{r q4-task}
 ## TASK: Join df_covid and df_q3 by fips.
-df_q4 <- df_covid %>%
-  left_join(df_q3, by = "fips")
-glimpse(df_q4)
+df_q4 <- 
+  df_covid %>%
+  left_join(
+    df_q3, by = "fips"
+    )
+
+df_q4 %>% arrange()
+
+df_q4 %>%
+  summary()
 ```
 
 Use the following test to check your answer.
@@ -314,20 +331,24 @@ Compute the mean and standard deviation for `cases_per100k` and `deaths_per100k`
 ```{r q6-task}
 ## TASK: Compute mean and sd for cases_per100k and deaths_per100k
 
-dfs <- df_normalized %>%
+dfs <- 
+  df_normalized %>%
+  filter(date == "2022-05-13") %>%
   summarize(
     casemean = mean(cases_per100k, na.rm = TRUE),
     casesd = sd(cases_per100k, na.rm = TRUE),
     deathmean = mean(deaths_per100k, na.rm = TRUE),
     deathsd = sd(deaths_per100k, na.rm = TRUE)
   )
+  
 dfs
 ```
 
+
 - Which rows did you pick?
-  - I keep rows with vaild value for cases and deaths. 
+  - I pick the lastest date with no NAs number record for cases and deaths. 
 - Why?
-  - I chose these row because we could only calculate the mean and standard deviation with vailds data. The NA value can't contribute to the calculation because it can't be recognized. 
+  - I chose the row because I want all the data come from the same date and all valid for a consistent comparison of the distribution of cases and deaths. The most recent date recorded have highest number of cases, which help analyze the impact of the COVID-19 with the number of cases and deaths during the data collection period.
 
 ### __q7__ Find and compare the top 10
 
@@ -335,61 +356,80 @@ Find the top 10 counties in terms of `cases_per100k`, and the top 10 in terms of
 
 ```{r q7-task}
 ## TASK: Find the top 10 max cases_per100k counties; report populations as well
-top10case <- df_normalized %>%
-  arrange(desc(cases_per100k)) %>%
-  head(10)
-top10case
+df_normalized %>%
+  filter(date == "2022-5-13") %>%
+  slice_max(cases_per100k, n = 10) %>%
+  select(c(date, county, state, population, cases_per100k))
 
-top10case1 <- df_normalized %>%
-  filter(date == max(date, na.rm = TRUE)) %>%
-  arrange(desc(cases_per100k)) %>%
-  head(10)
-top10case1
+Maxcase <- df_normalized %>%
+  group_by(county) %>%
+  summarise(
+    max= max(cases_per100k, na.rm = TRUE),
+    population = max(population, na.rm = TRUE),
+  ) %>%
+  arrange(desc(max))%>%
+  slice_head(n = 10)
+ Maxcase 
 
 ## TASK: Find the top 10 deaths_per100k counties; report populations as well
-top10death <- df_normalized %>%
-  arrange(desc(deaths_per100k)) %>%
-  head(10)
-top10death
+df_normalized %>%
+  filter(date == "2022-5-13") %>%
+  slice_max(deaths_per100k, n = 10) %>%
+  select(c(date, county, state, population, deaths_per100k))
 
-top10death1 <- df_normalized %>%
-  filter(date == max(date, na.rm = TRUE)) %>%
-  arrange(desc(deaths_per100k)) %>%
-  head(10)
-top10death1
+Maxdeath <- df_normalized %>%
+  group_by(county) %>%
+  summarise(
+    max= max(deaths_per100k, na.rm = TRUE),
+    population = max(population, na.rm = TRUE),
+  ) %>%
+  arrange(desc(max))%>%
+  slice_head(n = 10)
+ Maxdeath 
 
 ```
-casemean casesd deathmean deathsd
-9974.675	8448.659	174.3095	158.9641	
+casemean  casesd    deathmean deathsd
+24773.98	6232.789	375.1242	159.7369	
 
 **Observations**:
 
-- The value of Top 10 cases_per100k and deaths_per100k are come from the same location but different dates. The value of deaths_per100k is same for top10 but the cases_per100k is change slightly as the date change. The values for both “cases_per100k” and “deaths_per100k” are well above the mean. This suggests that this is unusually high compared with the overall data. It might impact by small population or other factors. 
-- The values of Top 10 cases_per100k measure on the same date, which is the last date of the dataset show the rate drop significantly from 192156.86	of Loving county, Texas to 69527.26 of Chattahoochee county, Georgia. The rates then decrease by several thousand across the remaining counties in the top 10.This suggests that Loving county, Texas's case value are unusually high compared with the overall data again. Similarly, the values of Top 10 deaths_per100k show a noticeable drop from 1359 to 1175 compare with the following counties' value.
+- Most of the Top 10 cases_per100k and deaths_per100k counties have relatively small populations. Most of the counties in both rank have the population under 10k. Hancock County has a population of 75,690, which is the county have largest population in the ranking. However, it is still below the median population (101,332) for the counties in the dataset.
+- The values of Top 10 cases_per100k measure on the same date, which is the last date of the dataset show the rate drop significantly from 192156.86	of Loving county, Texas to 69527.26 of Chattahoochee county, Georgia. The population also change significantly, it increase from 102 of loving county, Texas to 10767 of Chattahoochee county, Georgia. The rates then decrease by several thousand across the remaining counties in the top 10. This suggests that Loving county, Texas's case value are unusually high compared with the overall data again. Similarly, the Top 2 of deaths_per100k ranking show a noticeable drop from 1359 to 1175 compare with the following counties' value and population increase from 662 to 6638.
 
 - When did these "largest values" occur?
   - The largest values of cases_per100k occur in the latest day, which is May 13 2022. However the largest values of deaths_per100k occur earlier in February 2022. 
+
+
 
 ## Self-directed EDA
 <!-- ------------------------- -->
 
 ### __q8__ Drive your own ship: You've just put together a very rich dataset; you now get to explore! Pick your own direction and generate at least one punchline figure to document an interesting finding. I give a couple tips & ideas below:
 
-Is the largest population states have similar trend with the states have smallest population?
+Question : 
+- Between 2020 and 2022, how did COVID-19 case trends vary across U.S. states with with the largest and smallest populations?
 
 ```{r}
-toppop <- df_normalized %>%
+
+
+toppop <- 
+  df_normalized %>%
   group_by(state) %>%
-  summarise(population = mean(population, na.rm = TRUE)) %>%
+  summarise(
+    population = mean(population, na.rm = TRUE)
+    ) %>%
   arrange(desc(population)) %>%
   head(3) %>%
   pull(state)
-
 toppop
-lowpop <- df_normalized %>%
+
+lowpop <- 
+  df_normalized %>%
   group_by(state) %>%
-  summarise(population = mean(population, na.rm = TRUE)) %>%
-  arrange((population)) %>%
+  summarise(
+    population = mean(population, na.rm = TRUE)
+    ) %>%
+  arrange(population) %>%
   head(3) %>%
   pull(state)
 lowpop
@@ -410,10 +450,21 @@ df_normalized %>%
     y = "Cases per 100,000 people"
   )
 ```
+```{r}
+df_normalized %>%
+  filter(state %in% c(toppop, lowpop)) %>%
+  group_by(state) %>%
+  summarise(
+    avg_cases = mean(cases_per100k, na.rm = TRUE)
+  ) %>%
+  ggplot(aes(x = reorder(state, avg_cases),
+             y = avg_cases)) +
+  geom_col() +
+  coord_flip()
+```
 
 The chart shows that the states with the highest peaks in the pandemic were North Dakota and South Dakota, followed by Montana. All three of the states have relatively small populations. The outbreaks in these states began later but grew more rapidly later. States with larger populations, such as the District of Columbia and Massachusetts, saw outbreaks begin earlier but grow more slowly. However, the number of confirmed cases in each state began to rise sharply in November 2020 , the rate of increase slowed after January 2021. The next sharp increase occurred after January 2022, but stabilized  very soon again.
-
-
+The second chart show there are more avg_cases for low population states. All 3 states are over 10k and north and south dakota is over 12k.  For the states who have larger population, the ave case stay around 8000. 
 ### Ideas
 <!-- ------------------------- -->
 
@@ -464,8 +515,6 @@ df_normalized %>%
 <!-- ------------------------- -->
 
 The NYT repo documents some [geographic exceptions](https://github.com/nytimes/covid-19-data#geographic-exceptions); the data for New York, Kings, Queens, Bronx and Richmond counties are consolidated under "New York City" *without* a fips code. Thus the normalized counts in `df_normalized` are `NA`. To fix this, you would need to merge the population data from the New York City counties, and manually normalize the data.
-
-
 
 # Notes
 <!-- -------------------------------------------------- -->
