@@ -1,7 +1,7 @@
 Aluminum Data
 ================
-(Your name here)
-2020-
+Kaman Chen
+2026-12-8
 
 - [Grading Rubric](#grading-rubric)
   - [Individual](#individual)
@@ -151,13 +151,15 @@ value for `names_to`.
 ``` r
 ## TASK: Tidy `df_stang`
 df_stang_long <-
-  df_stang %>% 
+  df_stang %>%
   pivot_longer(
     names_to = c(".value", "angle"),
     cols = c(-thick, -alloy),
-    names_sep = "_" ) %>%
-    mutate(angle = as.integer(angle)) %>%
-    filter(E>=0, nu>=0)
+    names_sep = "_"
+  ) %>%
+  mutate(angle = as.integer(angle)) %>%
+  filter(E >= 0, nu >= 0)
+
 df_stang_long
 ```
 
@@ -279,7 +281,7 @@ df_stang_long %>%
 **Observations**:
 
 - Is there “one true value” for the material properties of Aluminum?
-  - yes, the summary and glimpse show the material properties E and nu
+  - NO, the summary and glimpse show the material properties E and nu
     change as angle and thick change.
 - How many aluminum alloys are in this data set? How do you know?
   - All of test pieces in the data set are the same alloy “al_24st”. it
@@ -317,21 +319,31 @@ df_stang_long %>%
 ![](c03-stang-assignment_files/figure-gfm/q3-task-2.png)<!-- -->
 
 **Observations**: How is the material properties E and nu related with
-thick and angle? - In the graph of E vs.angle and separate by thick, The
-value of E is highest for the thinnest test pieces of 0.022 and similar
-with different angle, especially angle with 0 degree. The test pieces of
-0.032 and 0.064 have lower values and float with angles. 0.032 have
-similar value between different angles, and 0.064 have higher value with
-degree 0 and similar with the rest 2 angle. The E value of thickness
-0.081 significant drop from around 10500 to around 10000 and it continue
-decrease as the degree of angle increase. - The impact of angle to E is
-small compared with thickness, it’s hard to tell the relationship
-between angle and E with this graph. - In the graph of nu vs.angle and
-separate by thick, the value of nu varies with both thickness and angle.
-The 0.022 test pieces have the highest nu values with 45 degree of
-angle, the value drop significant in the 90 degree of angle. The 0.032
-and 0.064 test pieces show similar nu values. - The 0.081 test pieces
-have the lowest nu values. The nu value drop similar with the E-value.
+thick and angle? - In the graph of E vs.angle and separate by thickness,
+the thinnest test pieces of 0.022 have generally high value of E and
+concentrated distribution with values that were close across different
+angles, especially angle with 0 degree. The test pieces of 0.032 and
+0.064 have lower values and the median and range change with angles.
+0.032 have small range and similar value across angles, and 0.064 have
+higher value and greater range with degree 0 and similar value with the
+angle with degree 45 and 90. The E value of thickness 0.081 significant
+drop from around 10500 to around 10000 and it continue decrease as the
+degree of angle’s degree increase. - The impact of angle to E is small
+compared with thickness, it’s hard to tell the relationship between
+angle and E with this graph. - In the graph of nu vs.angle and separate
+by thick, the value of nu varies with both thickness and angle. The
+0.022 test pieces have the highest nu values on 45 degree of angle, the
+value drop significant in the 90 degree of angle. The 0.032 and 0.064
+test pieces show similar nu values. - The 0.081 test pieces have the
+lowest nu values, which is similar situation with the E values - The
+graph didn’t show clear relationship between the E and nu values and the
+thickness and angle, especially for the test pieces with a thickness of
+0.081 that show different patterns from the other groups. So it is
+difficult to determine whether thickness and angle have a significant
+impact on E and nu using this dataset alone. Additional information like
+further measurement results under similar conditions would help confirm
+that there is no clear correlation between E and nu and the angle and
+thickness.
 
 ### **q4** Consider the following statement:
 
