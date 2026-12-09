@@ -1,7 +1,7 @@
 Michelson Speed-of-light Measurements
 ================
-(Your name here)
-2020-
+Kaman Chen
+2026-12-8
 
 - [Grading Rubric](#grading-rubric)
   - [Individual](#individual)
@@ -174,7 +174,8 @@ in the dataset.
 
 ``` r
 ## TODO: Adjust the data, assign to df_q2
-df_q2 <- df_michelson %>% 
+df_q2 <- 
+  df_michelson %>% 
   mutate(VelocityVacuum = Velocity + 92)
 
 df_q2
@@ -221,8 +222,8 @@ human judgment.\[2\]
 ``` r
 ## TODO: Compare Michelson's estimate and error against the true value
 ## Your code here!
-Me <- LIGHTSPEED_VACUUM - LIGHTSPEED_MICHELSON
-Me
+Michelsonestimate <- LIGHTSPEED_VACUUM - LIGHTSPEED_MICHELSON
+Michelsonestimate
 ```
 
     ## [1] -151.542
@@ -334,18 +335,20 @@ and the simulated is higher.
 ``` r
 #Plot 1
 df_q2 %>%
-  ggplot(mapping = aes(x = Temp, y = VelocityVacuum)) +
-  geom_point()
+  ggplot(mapping = aes(x = Temp, y = VelocityVacuum, color = Distinctness)) +
+  geom_point() +
+  geom_smooth()
 ```
+
+    ## `geom_smooth()` using method = 'loess' and formula = 'y ~ x'
 
 ![](c02-michelson-assignment_files/figure-gfm/unnamed-chunk-2-1.png)<!-- -->
 
 ``` r
 #plot 2
 df_q2 %>%
-  ggplot(aes(x = Temp)) + 
-  geom_bar()+
-  facet_wrap(~ Distinctness)
+  ggplot(aes(x = VelocityVacuum, color = Distinctness)) +
+  geom_density()
 ```
 
 ![](c02-michelson-assignment_files/figure-gfm/unnamed-chunk-2-2.png)<!-- -->
@@ -361,8 +364,9 @@ df_q2 %>%
 
 ``` r
 df_q2 %>%
-  ggplot(aes(x = VelocityVacuum, color = Distinctness)) +
-  geom_density()
+  ggplot(aes(x = Temp)) + 
+  geom_bar() +
+  facet_wrap(~ Distinctness)
 ```
 
 ![](c02-michelson-assignment_files/figure-gfm/unnamed-chunk-2-4.png)<!-- -->
@@ -370,26 +374,40 @@ df_q2 %>%
 **Observations**:
 
 - The first plot describes the relationship between temperature and
-  velocity. The plot show a slightly upward trend but most of the data
+  velocity. The plot shows a slightly upward trend, but most of the data
   points are spread out. So, the relationship of temperature and
   velocity is not obvious from the plot, which mean that there are other
   factor impact the change.
-- The second plot is the Bar charts showing the number of images taken
-  at different temperature. Most of the good images were taken at around
+- The Second plot describes the velocity for each distinctness group
+  over time. It shows that Most of the poor images (group 1) were taken
+  around Jun 16 with a lower velocity range than other groups. The
+  velocities of poor and fair images (groups 1 and 2) are more spread
+  out, and good images (group 3) are more concentrated. However, the
+  velocities in group 1 are actually closer to the accepted speed of
+  light than some of the measurements in the other groups. This shows
+  that a better image would not result in a more accurate velocity
+  measurement.
+- The third plot of density shows a similar pattern: images of poor
+  quality are concentrated around 299,930, while those of fair quality
+  are also concentrated near this value, which is close to Michelson’s
+  estimated speed of light. The images of good quality are more widely
+  distributed. -The bar chart showing the number of images taken at
+  different temperatures. Most of the good images were taken at around
   80F, with the general range around 70F to 90F. The temperatures for
-  fair images are widely spread, but most stay in around 72F and 96F.
-  The poor images were mostly taken at temperatures below 70F. It shows
-  that images taken at higher temperature tend to be better image.
-- The third plot describes the velocity for each distinctness group over
-  time. It show that Most of the poor image (group 1) taken around Jun
-  16 with lower velocity range than other group. Velocity of poor and
-  fair image (group 1 and 2) is more spread out and good images
-  (group 3) is more concentrated.
-- The data suggests that the difference might relate to the Impact of
-  Equipment and the Environment, like the temperature and the image
-  distinctness. However, these graphs do not prove that these factors
-  caused the difference. There would be more condition that were not
-  recorded.
+  fair images are widely spread, but most stay around 72F and 96F. The
+  poor images were mostly taken at temperatures below 70F. Although the
+  temperature ranges differ between the groups, this graph does not
+  provide enough evidence to conclude that temperature is an important
+  factor in image quality.
+- The graphs didn’t give a clear result that could help explain the
+  difference between Michelson’s estimate and the real light velocity
+  LIGHTSPEED_VACUUM. The data on temperature and image distinctness
+  didn’t give enough evidence to prove that they could directly affect
+  the measured velocity. The closest measurement to the accurate speed
+  of light comes from a fair image, which suggests that the image
+  quality didn’t determine the accuracy of measurement. More information
+  like other environmental conditions and others would help the further
+  investigation to identify the impact factors.
 
 ## Bibliography
 
