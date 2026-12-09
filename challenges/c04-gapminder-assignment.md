@@ -159,7 +159,7 @@ lm
     ##         z$qr <- NULL
     ##     z
     ## }
-    ## <bytecode: 0x0000024561bb87e8>
+    ## <bytecode: 0x0000026b64ab95e8>
     ## <environment: namespace:stats>
 
 *Background*: [Gapminder](https://www.gapminder.org/about-gapminder/) is
