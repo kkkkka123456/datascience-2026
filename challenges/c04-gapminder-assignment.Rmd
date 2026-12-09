@@ -1,6 +1,6 @@
 ---
 title: "Gapminder"
-author: "Kaman Che "
+author: "Kaman Chen"
 date: 2026-12-8
 output:
   github_document:

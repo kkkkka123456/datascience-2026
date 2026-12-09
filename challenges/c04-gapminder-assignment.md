@@ -1,6 +1,6 @@
 Gapminder
 ================
-Kaman Che
+Kaman Chen
 2026-12-8
 
 - [Grading Rubric](#grading-rubric)
@@ -159,7 +159,7 @@ lm
     ##         z$qr <- NULL
     ##     z
     ## }
-    ## <bytecode: 0x000001bb78b1b5e8>
+    ## <bytecode: 0x0000020093b585e8>
     ## <environment: namespace:stats>
 
 *Background*: [Gapminder](https://www.gapminder.org/about-gapminder/) is
