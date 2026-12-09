@@ -72,9 +72,9 @@ NB. When Zach counted the homes (on 2025-01-08), he found 20 unoccupied out of 5
 - What percent of homes are *occupied*?
   - 100%
 - Are there any sources of *real* uncertainty in the percent occupied you calculated?
-  - NO, because all the homes is occupied. 
+  - Yes, if islander move to other islands, death or other reason, the unoccupied homes would not be 0. 
 - Are there any sources of *erroneous* uncertainty in the percent occupied you calculated?
-  - NO, There may be erroneous uncertainty if I miss count a homes that is unoccupied. 
+  - Yes, There may be erroneous uncertainty if I miss count a homes that is unoccupied. 
 
 Zach looked at the first 25 homes in Helvig and recorded the `age` and `name` of every person in those homes. These people are provided in `helvig-seq.csv`.
 

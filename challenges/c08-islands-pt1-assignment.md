@@ -130,10 +130,11 @@ you still need to count, because your numbers *will* be different!
   - 100%
 - Are there any sources of *real* uncertainty in the percent occupied
   you calculated?
-  - NO, because all the homes is occupied.
+  - Yes, if islander move to other islands, death or other reason, the
+    unoccupied homes would not be 0.
 - Are there any sources of *erroneous* uncertainty in the percent
   occupied you calculated?
-  - NO, There may be erroneous uncertainty if I miss count a homes that
+  - Yes, There may be erroneous uncertainty if I miss count a homes that
     is unoccupied.
 
 Zach looked at the first 25 homes in Helvig and recorded the `age` and
