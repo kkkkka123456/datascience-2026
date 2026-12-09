@@ -323,7 +323,7 @@ df_q3
     ## # A tibble: 1 × 1
     ##   pi_est
     ##    <dbl>
-    ## 1   3.09
+    ## 1   3.14
 
 Use the following to check that you’ve used the correct variable names.
 (NB. This does not check correctness.)
@@ -403,7 +403,7 @@ df_q4 %>%
 
 - What is a range of plausible values, based on the sampling
   distribution you’ve generated?
-  - The plausible value’s range of the distribution is around 3 to 3.3.
+  - The plausible value’s range of the distribution is around 3 to 3.3
     More specific would be around 2.975 to 3.325.
 
 ### **q5** Bootstrap percentile confidence interval
@@ -430,7 +430,7 @@ df_q5
     ## # A tibble: 1 × 2
     ##   pi_lo pi_up
     ##   <dbl> <dbl>
-    ## 1  2.99  3.20
+    ## 1  3.03  3.24
 
 ### **q6** CLT confidence interval
 
@@ -458,7 +458,7 @@ done something *wrong* in one of the tasks….
     ## # A tibble: 1 × 4
     ##   pi_est     se pi_lo pi_up
     ##    <dbl>  <dbl> <dbl> <dbl>
-    ## 1   3.09 0.0531  2.98  3.19
+    ## 1   3.14 0.0521  3.03  3.24
 
 **Observations**:
 

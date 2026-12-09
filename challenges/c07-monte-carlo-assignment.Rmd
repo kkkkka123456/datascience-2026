@@ -259,7 +259,7 @@ df_q4 %>%
 *Observations*
 
 - What is a range of plausible values, based on the sampling distribution you've generated?
-  - The plausible value's range of the distribution is around 3 to 3.3. More specific would be around 2.975 to 3.325. 
+  - The plausible value's range of the distribution is around 3 to 3.3 More specific would be around 2.975 to 3.325. 
 
 ### __q5__ Bootstrap percentile confidence interval
 
