@@ -1,7 +1,7 @@
 ---
 title: "Gapminder"
-author: "(Your name here)"
-date: 2020-
+author: "Kaman Che "
+date: 2026-12-8
 output:
   github_document:
     toc: true
@@ -107,12 +107,14 @@ You may encounter difficulties in visualizing these data; if so document your ch
 gapminder %>%
   filter(year == year_min) %>%
   ggplot(aes(x = continent, y = gdpPercap)) +
-  geom_point()
+  geom_point() +
+  scale_y_log10()
 
 gapminder %>%
   filter(year == year_min) %>%
   ggplot(aes(x = continent, y = gdpPercap)) +
-  geom_boxplot()
+  geom_boxplot() +
+  scale_y_log10()
 
 ```
 
@@ -174,7 +176,9 @@ gapminder %>%
     mapping = aes(color = country),
     size = 2
   ) +
-  facet_wrap(~year)
+  facet_wrap(~year) +
+  scale_y_log10() +
+  coord_flip()
   
 ```
 
@@ -188,6 +192,7 @@ gapminder %>%
 Now it's your turn! We just went through guided EDA considering the GDP per capita at two time points. You can continue looking at outliers, consider different years, repeat the exercise with `lifeExp`, consider the relationship between variables, or something else entirely.
 
 ### __q5__ Create *at least* three new figures below. With each figure, try to pose new questions about the data.
+Question: How is the GDP per capita change as time change? What about the life expectancy?
 
 ```{r q5-task1}
 ## TASK: Your first graph
@@ -236,7 +241,8 @@ gapminder %>%
   summarise(gdp = mean(gdpPercap)) %>%
   ggplot(aes(x = year, y = gdp, color = continent)) +
   geom_line() +
-  geom_point()
+  geom_point() +
+  labs(y = "GDP per capita")
 ```
 This graph show the mean GDP per Capita of each continent's across years and allow us to compare the general trend of continent's economy. Most of the continents are continuously growing over time, except Asia decline slightly around 1972 and get back later. Oceania's GDP per Capita has consistently ranked among the highest, far exceeding other regions, follow by Europe. Asia and Americas are relatively similar and Africa is the lowest and a smaller increase compared with the other continents. This graph also show similar result of the previous graph that the Gap between highest and lowest GDP become wider over time. 
 
@@ -248,7 +254,9 @@ gapminder %>%
   summarise(pop = sum(pop)) %>%
   ggplot(aes(x = year, y = pop, color = continent)) +
   geom_line() +
-  geom_point()
+  geom_point() +
+  scale_y_log10() +
+  labs(y = "Population")
 ```
 
 - Most of the continent's population increase over time, but Oceania increase very little. 
@@ -282,12 +290,15 @@ gapminder %>%
   summarise(life = mean(lifeExp)) %>%
   ggplot(aes(x = year, y = life, color = continent)) +
   geom_line() +
-  geom_point()
+  geom_point() +
+  labs(
+    y = "life expectancy"
+)
 
 ```
 
 - The graph show the mean of continent's life expectancy and it look pretty similar with the graph of mean GDP per Capita of each continent, but smoother. Oceania is the highest, follow by Europe and Africa is the lowest. 
-- It's hard to explain the peaks of the ratio graph with this because this is the average graph that hide the outliers, but it show that the gap between highest and lowest life expectancy is a bit smaller. 
+- It's hard to explain the peaks of the ratio graph with this because this is the average graph that hide the outliers, but it show that the gap of life expectancy between most of continents is getting smaller compare with 1950, except Africa.
 
 
 

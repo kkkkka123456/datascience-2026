@@ -1,7 +1,7 @@
 Gapminder
 ================
-(Your name here)
-2020-
+Kaman Che
+2026-12-8
 
 - [Grading Rubric](#grading-rubric)
   - [Individual](#individual)
@@ -159,7 +159,7 @@ lm
     ##         z$qr <- NULL
     ##     z
     ## }
-    ## <bytecode: 0x0000023b64c139d8>
+    ## <bytecode: 0x000001bb78b1b5e8>
     ## <environment: namespace:stats>
 
 *Background*: [Gapminder](https://www.gapminder.org/about-gapminder/) is
@@ -304,7 +304,8 @@ can.
 gapminder %>%
   filter(year == year_min) %>%
   ggplot(aes(x = continent, y = gdpPercap)) +
-  geom_point()
+  geom_point() +
+  scale_y_log10()
 ```
 
 ![](c04-gapminder-assignment_files/figure-gfm/q2-task-1.png)<!-- -->
@@ -313,7 +314,8 @@ gapminder %>%
 gapminder %>%
   filter(year == year_min) %>%
   ggplot(aes(x = continent, y = gdpPercap)) +
-  geom_boxplot()
+  geom_boxplot() +
+  scale_y_log10()
 ```
 
 ![](c04-gapminder-assignment_files/figure-gfm/q2-task-2.png)<!-- -->
@@ -427,7 +429,9 @@ gapminder %>%
     mapping = aes(color = country),
     size = 2
   ) +
-  facet_wrap(~year)
+  facet_wrap(~year) +
+  scale_y_log10() +
+  coord_flip()
 ```
 
 ![](c04-gapminder-assignment_files/figure-gfm/q4-task-1.png)<!-- -->
@@ -454,6 +458,9 @@ consider different years, repeat the exercise with `lifeExp`, consider
 the relationship between variables, or something else entirely.
 
 ### **q5** Create *at least* three new figures below. With each figure, try to pose new questions about the data.
+
+Question: How is the GDP per capita change as time change? What about
+the life expectancy?
 
 ``` r
 ## TASK: Your first graph
@@ -517,7 +524,8 @@ gapminder %>%
   summarise(gdp = mean(gdpPercap)) %>%
   ggplot(aes(x = year, y = gdp, color = continent)) +
   geom_line() +
-  geom_point()
+  geom_point() +
+  labs(y = "GDP per capita")
 ```
 
     ## `summarise()` has regrouped the output.
@@ -545,7 +553,9 @@ gapminder %>%
   summarise(pop = sum(pop)) %>%
   ggplot(aes(x = year, y = pop, color = continent)) +
   geom_line() +
-  geom_point()
+  geom_point() +
+  scale_y_log10() +
+  labs(y = "Population")
 ```
 
     ## `summarise()` has regrouped the output.
@@ -602,7 +612,10 @@ gapminder %>%
   summarise(life = mean(lifeExp)) %>%
   ggplot(aes(x = year, y = life, color = continent)) +
   geom_line() +
-  geom_point()
+  geom_point() +
+  labs(
+    y = "life expectancy"
+)
 ```
 
     ## `summarise()` has regrouped the output.
@@ -620,4 +633,5 @@ gapminder %>%
   Africa is the lowest.
 - It’s hard to explain the peaks of the ratio graph with this because
   this is the average graph that hide the outliers, but it show that the
-  gap between highest and lowest life expectancy is a bit smaller.
+  gap of life expectancy between most of continents is getting smaller
+  compare with 1950, except Africa.
