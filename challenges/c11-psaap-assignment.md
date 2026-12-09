@@ -242,34 +242,32 @@ df_psaap %>%
 
 **Observations**:
 
-- 
+- The dataset contain 140 observation with 22 variable.
+- The distance variables of x start from 0.25 to 1.
+- Idx show that there are total 35 simulation across different
+  distance(x) in this dataset.
+- The dataset record the conditions during the simulation including the
+  fluid and particles properties and estimation based on the recorded
+  data.
+- The L and W vary across the observation, which mean the geometry
+  dimensions is not same for all simulation.
 
-The important variables in this dataset are:
-
-| Variable | Category | Meaning                           |
-|----------|----------|-----------------------------------|
-| `x`      | Spatial  | Channel location                  |
-| `idx`    | Metadata | Simulation run                    |
-| `L`      | Input    | Channel length                    |
-| `W`      | Input    | Channel width                     |
-| `U_0`    | Input    | Bulk velocity                     |
-| `N_p`    | Input    | Number of particles               |
-| `k_f`    | Input    | Turbulence level                  |
-| `T_f`    | Input    | Fluid inlet temp                  |
-| `rho_f`  | Input    | Fluid density                     |
-| `mu_f`   | Input    | Fluid viscosity                   |
-| `lam_f`  | Input    | Fluid conductivity                |
-| `C_fp`   | Input    | Fluid isobaric heat capacity      |
-| `rho_p`  | Input    | Particle density                  |
-| `d_p`    | Input    | Particle diameter                 |
-| `C_pv`   | Input    | Particle isochoric heat capacity  |
-| `h`      | Input    | Convection coefficient            |
-| `I_0`    | Input    | Radiation intensity               |
-| `eps_p`  | Input    | Radiation absorption coefficient  |
-| `avg_q`  | Output   | Plane-averaged heat flux          |
-| `avg_T`  | Output   | Plane-averaged fluid temperature  |
-| `rms_T`  | Output   | Plane-rms fluid temperature       |
-| `T_norm` | Output   | Normalized fluid temperature rise |
+The important variables in this dataset are: \| Variable \| Category \|
+Meaning \| \|———-\|———-\|———————————–\| \| `x` \| Spatial \| Channel
+location \| \| `idx` \| Metadata \| Simulation run \| \| `L` \| Input \|
+Channel length \| \| `W` \| Input \| Channel width \| \| `U_0` \| Input
+\| Bulk velocity \| \| `N_p` \| Input \| Number of particles \| \| `k_f`
+\| Input \| Turbulence level \| \| `T_f` \| Input \| Fluid inlet temp \|
+\| `rho_f` \| Input \| Fluid density \| \| `mu_f` \| Input \| Fluid
+viscosity \| \| `lam_f` \| Input \| Fluid conductivity \| \| `C_fp` \|
+Input \| Fluid isobaric heat capacity \| \| `rho_p` \| Input \| Particle
+density \| \| `d_p` \| Input \| Particle diameter \| \| `C_pv` \| Input
+\| Particle isochoric heat capacity \| \| `h` \| Input \| Convection
+coefficient \| \| `I_0` \| Input \| Radiation intensity \| \| `eps_p` \|
+Input \| Radiation absorption coefficient \| \| `avg_q` \| Output \|
+Plane-averaged heat flux \| \| `avg_T` \| Output \| Plane-averaged fluid
+temperature \| \| `rms_T` \| Output \| Plane-rms fluid temperature \| \|
+`T_norm` \| Output \| Normalized fluid temperature rise \|
 
 The primary output of interest is `T_norm = (avg_T - T_f) / T_f`, the
 normalized (dimensionless) temperature rise of the fluid, due to heat
@@ -285,14 +283,20 @@ of fluid, for different experimental settings (e.g. different dimensions
 ##       each identified by different values of idx
 df_psaap <- df_psaap %>%
   mutate(T_norm = (avg_T - T_f) / T_f)
+
 df_psaap %>%  
-  ggplot(aes(x, T_norm, color = as.factor(idx))) +
+  ggplot(aes(x, T_norm,
+             group = idx, 
+             color = as.factor(idx))) +
   geom_line() +
+  geom_point(alpha = 0.5) +
   geom_text(
     data = df_psaap,
     aes(label = idx),
-    size = 3
+    size = 2,
+    vjust = -1 
   ) +
+  theme_minimal() +
   labs(
     x = "x",
     y = "T_norm"
@@ -303,17 +307,13 @@ df_psaap %>%
 
 ``` r
 df_psaap %>%
-  ggplot(aes(x , T_norm)) +
-  geom_line() + 
-  facet_wrap(~ idx, scales = "free_y", nrow = 4) +
-  theme_minimal() +
-  labs(
-    x = "X",
-    y = "T_norm",
-  )
+  ggplot(aes(x, T_norm, group = idx)) +
+  geom_line(alpha = 0.25) +
+  geom_point(aes(color = as.factor(idx))) +
+  theme_minimal()
 ```
 
-![](c11-psaap-assignment_files/figure-gfm/q2-task-2.png)<!-- -->
+![](c11-psaap-assignment_files/figure-gfm/unnamed-chunk-1-1.png)<!-- -->
 
 ## Modeling
 
@@ -394,9 +394,12 @@ tribble (
     to the same item’s temperature.
 - Would we have access to `avg_T` if we were trying to predict a *new*
   value of `T_norm`? Is `avg_T` a valid predictor?
-  - Maybe not, because new value of T_norm might be a different set of
-    data with the current avg_T. avg_T is not a vaild predictor because
-    of their relationship.
+  - Maybe not, because avg_T is an output variable and it’s part of the
+    formula that used to calculate t_norm. We might not know the avg_T
+    value when predict a new T_norm value, because it come from the
+    simulation or prediction based something else. new value of T_norm
+    might be a different set of data with the current avg_T. avg_T is
+    not a vaild predictor because of their relationship.
 - What *Category* of variable is `idx`? Does it have any physical
   meaning?
   - idx is the Metadata category that just show the number of simulation
@@ -469,31 +472,53 @@ t
 - Which columns are excluded in the model formula above? What categories
   do these belong to? Why are these important quantities to leave out of
   the model?
+
   - idx excluded because it belong to Metadata category that represent
     number of simulation run and it doesn’t have any physical meaning.
   - avg_q, avg_T and rms_T excluded because they belong to the output
     category that summrize the data of dataset and related with
     temperature variable.
+
 - Which inputs are *statistically significant*, according to the model?
+
   - x-Channel location, L-Channel length, W-Channel width, U_0- Bulk
     velocity, C_fp-Fluid isobaric heat capacity,d_p- Particle diameter
     and I_0- Radiation intensity
+
 - What is the regression coefficient for `x`? What about the regression
   coefficient for `T_f`?
+
   - x is 1.018323 and T_f is -3.791436e-04.
+
 - What is the standard deviation of `x` in `df_psaap`? What about the
   standard deviation of `T_f`? -standard deviation of `x`is 0.2805121
   and standard deviation of `T_f`is 38.94204.
+
 - How do these standard deviations relate to the regression coefficients
   for `x` and `T_f`?
+
   - the SD define the variability of variables and regression
     coefficients tell how the T_norm change as those variables change
+
+- The SD of x is around 1.6559, and the SD of T_f is around 0.0012. This
+  suggests x has a much larger standard deviation than T_f. 
+
+- The estimate regression coefficient of x is 1.0183 and T_f is
+  -0.00037914, which show that x is positively correlated with T_norm,
+  and T_f is negatively correlated with T_norm with a much smaller
+  correlation coefficient.
+
 - Note that literally *all* of the inputs above have *some* effect on
   the output `T_norm`; so they are all “significant” in that sense. What
   does this tell us about the limitations of statistical significance
   for interpreting regression coefficients?
-  - statistical significance didn’t mean the variable have great effct
-    to the output, it just show how strong are they related.
+
+  - Statistical significance does not determine the how much a variable
+    could impact the result. Not statistical significance does not mean
+    that the variable has no effect on the result. It might just means
+    that the data do not provide enough evidence to demonstrate the
+    relationship between 2 variables, which might cause by the lack of
+    data.
 
 ## Contrasting CI and PI
 

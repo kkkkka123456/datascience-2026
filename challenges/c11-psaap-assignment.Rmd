@@ -74,16 +74,23 @@ Figure 1. An example simulation, frozen at a specific point in time. An initial 
 ## TODO: Perform your initial checks
 df_psaap %>%
   glimpse()
+```
+
+
+```{r q1}
 df_psaap %>%
   summary()
 ```
 
 **Observations**:
 
-- 
+- The dataset contain 140 observation with 22 variable. 
+- The distance variables of x start from 0.25 to 1.
+- Idx show that there are total 35 simulation across different distance(x) in this dataset.
+- The dataset record the conditions during the simulation including the fluid and particles properties and estimation based on the recorded data.
+- The L and W vary across the observation, which mean the geometry dimensions is not same for all simulation. 
 
 The important variables in this dataset are:
-
 | Variable | Category | Meaning                           |
 |----------|----------|-----------------------------------|
 | `x`      | Spatial  | Channel location                  |
@@ -119,30 +126,35 @@ The primary output of interest is `T_norm = (avg_T - T_f) / T_f`, the normalized
 ##       each identified by different values of idx
 df_psaap <- df_psaap %>%
   mutate(T_norm = (avg_T - T_f) / T_f)
+
 df_psaap %>%  
-  ggplot(aes(x, T_norm, color = as.factor(idx))) +
+  ggplot(aes(x, T_norm,
+             group = idx, 
+             color = as.factor(idx))) +
   geom_line() +
+  geom_point(alpha = 0.5) +
   geom_text(
     data = df_psaap,
     aes(label = idx),
-    size = 3
+    size = 2,
+    vjust = -1 
   ) +
+  theme_minimal() +
   labs(
     x = "x",
     y = "T_norm"
   )
  
-df_psaap %>%
-  ggplot(aes(x , T_norm)) +
-  geom_line() + 
-  facet_wrap(~ idx, scales = "free_y", nrow = 4) +
-  theme_minimal() +
-  labs(
-    x = "X",
-    y = "T_norm",
-  )
-
 ```
+
+```{r}
+df_psaap %>%
+  ggplot(aes(x, T_norm, group = idx)) +
+  geom_line(alpha = 0.25) +
+  geom_point(aes(color = as.factor(idx))) +
+  theme_minimal()
+```
+
 
 ## Modeling
 
@@ -201,7 +213,8 @@ tribble (
 - What *Category* of variable is `avg_T`? Why is it such an effective predictor?
   - The avg_T is the output category of the plane-averaged fluid temperature. It's effective predictor because it's related with the T_norm. avg_T is one of the variable to define T_norm and They refer to the same item's temperature.
 - Would we have access to `avg_T` if we were trying to predict a *new* value of `T_norm`? Is `avg_T` a valid predictor?
-  - Maybe not, because new value of T_norm might be a different set of data with the current avg_T. avg_T is not a vaild predictor because of their relationship. 
+  - Maybe not, because avg_T is an output variable and it's part of the formula that used to calculate t_norm. We might not know the avg_T value when predict a new T_norm value, because it come from the simulation or prediction based something else. 
+  new value of T_norm might be a different set of data with the current avg_T. avg_T is not a vaild predictor because of their relationship. 
 - What *Category* of variable is `idx`? Does it have any physical meaning?
   - idx is the Metadata category that just show the number of simulation run. it doesn't have any physical meaning.
 
@@ -240,10 +253,13 @@ t
 - What is the standard deviation of `x` in `df_psaap`? What about the standard deviation of `T_f`? 
   -standard deviation of `x`is 0.2805121 and  standard deviation of `T_f`is	38.94204.
 - How do these standard deviations relate to the regression coefficients for `x` and `T_f`?
-  - the SD define the variability of variables and regression coefficients tell how the T_norm change as those variables change
+  - the SD define the variability of variables and regression coefficients tell how the T_norm change as those variables change 
+  
+- The SD of x is around 1.6559, and the SD of T_f is around 0.0012. This suggests x has a much larger standard deviation than T_f. 
+- The estimate regression coefficient of x is 1.0183 and T_f is -0.00037914, which show that  x is positively correlated with T_norm, and T_f is negatively correlated with T_norm with a much smaller correlation coefficient.
   
 - Note that literally *all* of the inputs above have *some* effect on the output `T_norm`; so they are all "significant" in that sense. What does this tell us about the limitations of statistical significance for interpreting regression coefficients?
-  - statistical significance didn't mean the variable have great effct to the output, it just show how strong are they related.
+  - Statistical significance does not determine the how much a variable could impact the result. Not statistical significance does not mean that the variable has no effect on the result. It might just means that the data do not provide enough evidence to demonstrate the relationship between 2 variables, which might cause by the lack of data. 
 
 ## Contrasting CI and PI
 
