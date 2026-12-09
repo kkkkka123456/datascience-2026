@@ -755,8 +755,11 @@ df_data %>%
     families are over 50000 and under 175000.
 - Can you confidently distinguish between household incomes in Suffolk
   county? Why or why not?
-  - Probably not, because their median income value is close to each
-    other.
+  - Probably Yes, although their median income value is close to each
+    other, but they are different value and have different standard
+    error for each household income group. However, the 4-person
+    families and 5-person families’s median income value and standard
+    error are much closer than others.
 - Which counties have the widest confidence intervals?
   - Nantucket, because the difference between the highest value and
     lowest value is very large.
@@ -778,6 +781,7 @@ df_data %>% ggplot(
     color = "red"
   ) +
   scale_x_log10() +
+  scale_y_log10() +
   labs(
     x = "Population",
     y = "Standard error of median income"
@@ -798,13 +802,16 @@ df_data %>% ggplot(
 
 - What *overall* trend do you see between `SE` and population? Why might
   this trend exist?
-  - The standard error is getting smaller as the population increase,
-    because there are more observation into the sample and the formula
-    of standard error also show that large value of n cause smaller SE.
+  - The overall trend is the standard error decrease as the population
+    increase.It may because of the Census Bureau collects samples
+    proportionally to the population, which mean that the largest
+    population would have a larger sample size. The larger sample size
+    generally lead to smaller SE, so that the SE decrease as the
+    population increase.
 - What does this *overall* trend tell you about the relative ease of
   studying small vs large counties?
   - Study small counties would cause larger standard error than large
-    counties because of the sample size is smal.
+    counties because of the sample size is small.
 
 # Going Further
 
@@ -814,10 +821,6 @@ Now it’s your turn! You have income data for every county in the United
 States: Pose your own question and try to answer it with the data.
 
 ### **q8** Pose your own question about the data. Create a visualization (or table) here, and document your observations.
-
-So, what is the median income for nonfamily households in Massachusetts?
-What is the general range? Are there significant differences in income
-between different towns?
 
 ``` r
 ## TODO: Pose and answer your own question about the data
@@ -897,6 +900,9 @@ df_q9 %>%
 ```
 
 ![](c09-income-assignment_files/figure-gfm/q8-task-1.png)<!-- -->
+Question: What is the median income for nonfamily households in
+Massachusetts? What is the general range? Are there significant
+differences in income between different towns?
 
 **Observations**:
 
@@ -910,6 +916,7 @@ df_q9 %>%
   counties.
 - The data for most counties show similar overall trends, but Duke
   County and Nantucket County appear to be outliers in this dataset.
+- The general median income of nonfamily household are under 100000.
 
 Ideas:
 
