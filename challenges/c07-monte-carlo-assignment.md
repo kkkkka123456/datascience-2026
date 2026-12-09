@@ -1,7 +1,7 @@
 Estimating Pi With a Shotgun
 ================
 Kaman Chen
-2020-
+2026-12-9
 
 - [Grading Rubric](#grading-rubric)
   - [Individual](#individual)
@@ -323,7 +323,7 @@ df_q3
     ## # A tibble: 1 × 1
     ##   pi_est
     ##    <dbl>
-    ## 1   3.13
+    ## 1   3.09
 
 Use the following to check that you’ve used the correct variable names.
 (NB. This does not check correctness.)
@@ -403,8 +403,8 @@ df_q4 %>%
 
 - What is a range of plausible values, based on the sampling
   distribution you’ve generated?
-  - I could choose 0.95 because this is a reasonable range that include
-    all the true value.
+  - The plausible value’s range of the distribution is around 3 to 3.3.
+    More specific would be around 2.975 to 3.325.
 
 ### **q5** Bootstrap percentile confidence interval
 
@@ -430,7 +430,7 @@ df_q5
     ## # A tibble: 1 × 2
     ##   pi_lo pi_up
     ##   <dbl> <dbl>
-    ## 1  3.04  3.23
+    ## 1  2.99  3.20
 
 ### **q6** CLT confidence interval
 
@@ -458,7 +458,7 @@ done something *wrong* in one of the tasks….
     ## # A tibble: 1 × 4
     ##   pi_est     se pi_lo pi_up
     ##    <dbl>  <dbl> <dbl> <dbl>
-    ## 1   3.13 0.0522  3.03  3.23
+    ## 1   3.09 0.0531  2.98  3.19
 
 **Observations**:
 
@@ -466,8 +466,10 @@ done something *wrong* in one of the tasks….
   - Bootstrap CI: yes
   - CLT CI: yes
 - How closely do your bootstrap CI and CLT CI agree?
-  - They have the same value of the estimate, but slightly difference
-    between pi_lo and pi_up.
+  - CI and CLT CI agree have similar confidence intervals, which mean
+    they have a very similar estimation.CI range from 3.012 to 3.2161
+    and CLT range from 3.017 to 3.223 The pi_lo differ by about 0.005
+    and pi_up differ by around 0.0069.
 - Comment on the width of your CI(s). Would your estimate of $\pi$ be
   good enough for roughly estimating an area (e.g., to buy enough paint
   for an art project)? Would your estimate of $\pi$ be good enough for
@@ -475,7 +477,9 @@ done something *wrong* in one of the tasks….
   orbit)?
   - I think it’s good enough for rough estimate because the pi_est is
     close to the exact pi value, but not good enough for the precise
-    estimate because that required the exact value.
+    estimate because the confidence intervals range show there are some
+    uncertainty around the estimate of π.
+
   - (Good enough as a precise estimate?)
 - What would be a *valid* way to make your CI more narrow?
   - larger sample size

@@ -1,7 +1,7 @@
 ---
 title: "Estimating Pi With a Shotgun"
 author: "Kaman Chen"
-date: 2020-
+date: 2026-12-9
 output:
   github_document:
     toc: true
@@ -259,7 +259,7 @@ df_q4 %>%
 *Observations*
 
 - What is a range of plausible values, based on the sampling distribution you've generated?
-  - I could choose 0.95 because this is a reasonable range that include all the true value.
+  - The plausible value's range of the distribution is around 3 to 3.3. More specific would be around 2.975 to 3.325. 
 
 ### __q5__ Bootstrap percentile confidence interval
 
@@ -305,10 +305,13 @@ Compute a CLT-based confidence interval for $\pi$ at the 95% confidence level (`
 - Does your intervals include the true value of $\pi$?
   - Bootstrap CI: yes
   - CLT CI: yes
+  
 - How closely do your bootstrap CI and CLT CI agree?
-  - They have the same value of the estimate, but slightly difference between pi_lo and pi_up. 
+  - CI and CLT CI agree have similar confidence intervals, which mean they have a very similar estimation.CI range from 3.012 to 3.2161 and CLT range from 3.017 to 3.223 The pi_lo differ by about 0.005 and pi_up differ by around 0.0069.
+  
 - Comment on the width of your CI(s). Would your estimate of $\pi$ be good enough for roughly estimating an area (e.g., to buy enough paint for an art project)? Would your estimate of $\pi$ be good enough for precisely calculating a trajectory (e.g., sending a rocket into orbit)?
-  - I think it's good enough for rough estimate because the pi_est is close to the exact pi value, but not good enough for the precise estimate because that required the exact value. 
+  - I think it's good enough for rough estimate because the pi_est is close to the exact pi value, but not good enough for the precise estimate because the confidence intervals range show there are some uncertainty around the estimate of π.
+  
   - (Good enough as a precise estimate?)
 - What would be a *valid* way to make your CI more narrow?
   - larger sample size 
