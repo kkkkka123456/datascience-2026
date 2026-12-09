@@ -1,7 +1,7 @@
 ---
 title: "Antibiotics"
-author: "(Your name here)"
-date: 2020-
+author: "Kaman Chen"
+date: 2026-10-10
 output:
   github_document
 ---
@@ -74,8 +74,20 @@ For all five of the visuals, you must show information on *all 16 bacteria*. For
 
 In this visual you must show *all three* effectiveness values for *all 16 bacteria*. This means **it must be possible to identify each of the 16 bacteria by name.** You must also show whether or not each bacterium is Gram positive or negative.
 
-```{r q1.1}
-# WRITE YOUR CODE HERE
+```{r q1.1} 
+df_data <- df_antibiotics %>% 
+  pivot_longer(
+    cols = c("penicillin", "streptomycin", "neomycin"),
+    names_to = "Antibiotic",
+    values_to = "MIC"
+  )
+ 
+df_data %>% 
+  ggplot(aes(bacteria, MIC, color = Antibiotic)) +
+  geom_jitter() +
+  scale_y_log10() +
+  coord_flip() +
+  facet_wrap(~gram, nrow = 2, scales = "free_y")
 ```
 
 #### Visual 2 (All variables)
@@ -85,7 +97,15 @@ In this visual you must show *all three* effectiveness values for *all 16 bacter
 Note that your visual must be *qualitatively different* from *all* of your other visuals.
 
 ```{r q1.2}
-# WRITE YOUR CODE HERE
+df_data %>%
+  ggplot(aes(x = bacteria, y = MIC, fill = Antibiotic)) +
+  geom_col(position = "dodge") +
+  facet_wrap(gram ~ .) + 
+  scale_y_log10() +
+  coord_flip() +
+  geom_hline(yintercept = 0.1)
+
+
 ```
 
 #### Visual 3 (Some variables)
@@ -95,9 +115,20 @@ In this visual you may show a *subset* of the variables (`penicillin`, `streptom
 Note that your visual must be *qualitatively different* from *all* of your other visuals.
 
 ```{r q1.3}
-# WRITE YOUR CODE HERE
-```
+df_data %>%
+  group_by(bacteria) %>%
+  summarise(count = sum(MIC <= 0.1)) %>%
+  ggplot(aes(bacteria, count)) +
+  geom_col() +
+  coord_flip() +
+  labs( title = "Number of Effective Antibiotics to Bacteria") 
 
+df_data %>% 
+  filter(MIC <= 0.1) %>%
+  ggplot(aes(x = bacteria, fill = Antibiotic)) +
+  geom_bar() +
+  coord_flip()
+```
 #### Visual 4 (Some variables)
 
 In this visual you may show a *subset* of the variables (`penicillin`, `streptomycin`, `neomycin`, `gram`), but you must still show *all 16 bacteria*.
@@ -105,7 +136,14 @@ In this visual you may show a *subset* of the variables (`penicillin`, `streptom
 Note that your visual must be *qualitatively different* from *all* of your other visuals.
 
 ```{r q1.4}
-# WRITE YOUR CODE HERE
+df_antibiotics %>%
+  ggplot(aes(bacteria, penicillin, color = gram)) +
+  geom_point() +
+  scale_y_log10() +
+  coord_flip() +
+  geom_hline(yintercept = 0.1)
+  
+
 ```
 
 #### Visual 5 (Some variables)
@@ -115,7 +153,16 @@ In this visual you may show a *subset* of the variables (`penicillin`, `streptom
 Note that your visual must be *qualitatively different* from *all* of your other visuals.
 
 ```{r q1.5}
-# WRITE YOUR CODE HERE
+df_data %>%
+  ggplot(aes(x = bacteria, y = MIC, fill = gram)) +
+  geom_col() +
+  scale_y_log10() +
+  facet_wrap(~Antibiotic) +
+  coord_flip() +
+  geom_hline(yintercept = 0.1)
+
+
+
 ```
 
 ### __q2__ Assess your visuals
@@ -132,11 +179,12 @@ There are **two questions** below; use your five visuals to help answer both Gui
 
 *Observations*
 - What is your response to the question above?
-  - (Write your response here)
+- The antibiotics's effectiveness varies depending on the genus of bacteria. All 3 antibiotics are effective for some bacterias like Staphylococcus albus, Staphylococcus aureus and Bacillus anthracis.Proteus vulgaris is the only bacterium that is effective to 2 out of 3 antibiotics and the MIC value of the antibiotics are very similar. Most of the bacteria in the dataset have 1 antibiotics effective, for example neomycin is the only effective antibiotic for Salmonella (Eberthella) typhosa, Salmonella schottmuelleri and others. Pencillin is the only effective antibiotic for Staphylococcus albus and Staphylococcus aureus. 
+- The effectiveness of these three antibiotics varies with Gram stain. Penicillin and streptomycin are generally more effective against Gram-positive bacteria, while neomycin is roughly equally effective against both Gram-positive and Gram-negative bacteria. The MIC value  Staphylococcus aureus is highly sensitive to penicillin, while Escherichia coli is more sensitive to streptomycin and neomycin.
 - Which of your visuals above (1 through 5) is **most effective** at helping to answer this question?
-  - (Write your response here)
+  - The most effective visual would be 5, which is a bar chart show the relationship of bacteria and MIC values. It separate in to 3 graph by antibiotic type and color with gram. Or visual 3, it's the bar chart that count how many effective antibiotic for each bacteria and color with the type of antibiotic. 
 - Why?
-  - (Write your response here)
+  - The visual 5 clearly shows also which antibiotics are effective against which bacteria with the MIC value, as well as the Gram classification. Although, the MIC value of the graph look unclear, but It didn't affect us to identify the effective antibiotic against a bacterial because I label out the MAX MIC value. And The visual 3 is pretty simple graph that tell which antibiotic is effective to against the bacteria directly.  
 
 #### Guiding Question 2
 
@@ -146,11 +194,13 @@ In 1974 *Diplococcus pneumoniae* was renamed *Streptococcus pneumoniae*, and in 
 
 *Observations*
 - What is your response to the question above?
-  - (Write your response here)
+  - *Diplococcus pneumoniae* was renamed *Streptococcus pneumoniae* because scienist found out that the bacteria's biological characteristics closer to Streptococcus. The MIC value of Diplococcus pneumoniae have similiar pattern with other 2 Streptococcus bacterial. They both have similair range of MIC value over 1 for neomyclin and streptomycin, and MIC value for penicillin.  
 - Which of your visuals above (1 through 5) is **most effective** at helping to answer this question?
-  - (Write your response here)
+  - I would choose visual 2, which is the one which is a bar chart show the relationship of bacteria and MIC values. It separated in to 2 graph by gram type and color with antibiotic types. 
 - Why?
-  - (Write your response here)
+  - It show the similar pattern of Diplococcus pneumoniae with other Streptococcus bacterial very clear. 
+
+
 
 
 # References
