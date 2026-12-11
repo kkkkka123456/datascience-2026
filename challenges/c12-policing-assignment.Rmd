@@ -145,7 +145,7 @@ df_data %>%
     size = 5
   ) +
   labs(
-    x = "race",
+    x = "age",
     y = "Arrest rate in %"
   )
 table <- df_data %>%
@@ -231,7 +231,7 @@ fit_q6 %>% tidy()
 **Observations**:
 
 - Which `subject_race` levels are included in fitting the model?
-  - Black
+  - Black, White and hispanic
 - Which `subject_race` levels have terms in the model?
   - White and Hispanic 
 
@@ -345,9 +345,8 @@ fit_q10 %>% tidy()
 - Document your question and findings
 Question: How is the arrest_rate change by county? What about with subject_race?
 - The result tell us that some of the town like Bristol County, Nantucket County and Essex County have higher arrest rate, and Counties like Berkshire, Franklin and Hampshire have very low arrest rate.
-- The Dukes and Norfolk are not statistically significant
 - With subject_race in the model, Most of the counties estimate decrease. So The counties arrest rate did impact by race.
-- Dukes, Norfolk, Worcester and Hampshire are not statistically significant with subject_race within the model. 
+- Dukes, Middlesex, Worcester and Hampden are not statistically significant with subject_race within the model.
 <!-- -------------------------------------------------- -->
 
 - Stanford Open Policing Project [findings](https://openpolicing.stanford.edu/findings/).

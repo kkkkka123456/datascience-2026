@@ -349,7 +349,7 @@ df_data %>%
     size = 5
   ) +
   labs(
-    x = "race",
+    x = "age",
     y = "Arrest rate in %"
   )
 ```
@@ -477,7 +477,7 @@ fit_q6 %>% tidy()
 **Observations**:
 
 - Which `subject_race` levels are included in fitting the model?
-  - Black
+  - Black, White and hispanic
 - Which `subject_race` levels have terms in the model?
   - White and Hispanic
 
@@ -688,12 +688,10 @@ fit_q10 %>% tidy()
   Counties like Berkshire, Franklin and Hampshire have very low arrest
   rate.
 
-- The Dukes and Norfolk are not statistically significant
-
 - With subject_race in the model, Most of the counties estimate
   decrease. So The counties arrest rate did impact by race.
 
-- Dukes, Norfolk, Worcester and Hampshire are not statistically
+- Dukes, Middlesex, Worcester and Hampden are not statistically
   significant with subject_race within the model.
   <!-- -------------------------------------------------- -->
 
